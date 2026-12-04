@@ -3,8 +3,8 @@
 Completed in code:
 - Guardrails and build plan
 - Next.js TypeScript skeleton
-- Supabase schema migration with row-level security and atomic draft claim function
-- Supabase email login page
+- Neon PostgreSQL core migration applied to the free LeadSpark project on 2026-12-04. Nine public tables verified.
+- Supabase email login page remains in the preview and still needs replacement for the Neon direction.
 - Dashboard preview with invented sample clinic records
 - Medical clinic ICP profile, scoring rules, voice starter, outreach style
 - Project skills for ICP onboarding, lead finding, copywriting, spam checking, and manual LinkedIn drafting
@@ -21,7 +21,7 @@ Completed in code:
 - Tests for duplicates, scoring, classification, CSV, send guard, draft length, and fake Zernio client
 
 Blocked on Moeez or external accounts:
-- Hosted Supabase project URL and keys are not configured. Migration is ready but not applied to a hosted project.
+- The live GitHub Pages dashboard still uses invented sample data. App authentication and runtime DATABASE_URL configuration for Neon are not finished.
 - Zernio account, profile ID, API key, mailbox connection, TEST_ALLOWLIST address, and explicit test-send confirmation are not provided.
 - ICP geography, clinic size, website, and voice interview answers remain unknown.
 - Real lead discovery requires reviewed search queries and opening company websites for evidence. No real leads were invented or saved.
