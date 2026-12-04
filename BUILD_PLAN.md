@@ -1,4 +1,4 @@
-# LeadSpark Build Plan
+# LeadToClient Build Plan
 
 Goal: a local-first AI sales system for lead discovery, company research, enrichment, ICP scoring, outreach drafting, approval, email testing, reply sync, follow-up, and daily prioritization.
 
@@ -97,7 +97,7 @@ Test: simulate errors with fake clients and confirm no send is retried automatic
 Stop for Moeez approval.
 
 ## Decisions confirmed
-- Project folder: LeadSpark in this workspace.
+- Project folder: LeadToClient in this workspace.
 - Deployment direction: online, with hosted Supabase.
 - First target market: medical clinics.
 - Zernio account status: not confirmed yet. Zernio is only for mailbox connection, approved email sending, and reply sync if its current API and plan support those features. Lead discovery, research, scoring, drafting, and approval do not need Zernio.

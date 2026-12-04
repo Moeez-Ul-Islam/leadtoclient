@@ -1,6 +1,6 @@
 ---
 name: li-dm
-description: LeadSpark project skill. Guardrails in CLAUDE.md override this file.
+description: LeadToClient project skill. Guardrails in CLAUDE.md override this file.
 ---
 
 # li-dm

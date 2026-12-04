@@ -1,4 +1,4 @@
-# LeadSpark
+# LeadToClient
 
 Local-first AI sales system for medical clinics.
 

@@ -1,4 +1,4 @@
-# LeadSpark ICP: Medical Clinics
+# LeadToClient ICP: Medical Clinics
 
 Score is out of 100. Unknown information earns no points and is not treated as negative evidence. A disqualifier overrides the score.
 

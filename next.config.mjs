@@ -4,8 +4,8 @@ const isGitHubPages = process.env.GITHUB_PAGES === "true";
 const nextConfig = {
   output: "export",
   trailingSlash: true,
-  basePath: isGitHubPages ? "/leadspark" : "",
-  assetPrefix: isGitHubPages ? "/leadspark/" : "",
+  basePath: isGitHubPages ? "/leadtoclient" : "",
+  assetPrefix: isGitHubPages ? "/leadtoclient/" : "",
   images: { unoptimized: true },
 };
 

@@ -1,6 +1,6 @@
 ---
 name: spam-word-checker
-description: LeadSpark project skill. Guardrails in CLAUDE.md override this file.
+description: LeadToClient project skill. Guardrails in CLAUDE.md override this file.
 ---
 
 # spam-word-checker

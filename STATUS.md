@@ -1,9 +1,9 @@
-# LeadSpark Status
+# LeadToClient Status
 
 Completed in code:
 - Guardrails and build plan
 - Next.js TypeScript skeleton
-- Neon PostgreSQL core migration applied to the free LeadSpark project on 2026-12-04. Nine public tables verified.
+- Neon PostgreSQL core migration applied to the free LeadToClient project on 2026-12-04. Nine public tables verified.
 - Neon Auth email/password login and Neon Data API dashboard loading are implemented. Authenticated users load their own companies, contacts, evidence, drafts and suppression records through row-level security. Draft approval and rejection persist to Neon.
 - Dashboard preview with invented sample clinic records
 - Medical clinic ICP profile, scoring rules, voice starter, outreach style

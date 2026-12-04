@@ -4,7 +4,7 @@ import { loadWorkspace, updateDraftStatus } from "../lib/data/workspace-reposito
 import type { Draft, Lead } from "../lib/domain/types";
 import { sampleDrafts, sampleLeads, sampleSuppression } from "../lib/domain/sample-data";
 
-export function useLeadSparkWorkspace(onError: (message: string) => void) {
+export function useLeadToClientWorkspace(onError: (message: string) => void) {
   const [leads, setLeads] = useState<Lead[]>(sampleLeads);
   const [drafts, setDrafts] = useState<Draft[]>(sampleDrafts);
   const [suppression, setSuppression] = useState(sampleSuppression);

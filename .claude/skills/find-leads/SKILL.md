@@ -1,6 +1,6 @@
 ---
 name: find-leads
-description: LeadSpark project skill. Guardrails in CLAUDE.md override this file.
+description: LeadToClient project skill. Guardrails in CLAUDE.md override this file.
 ---
 
 # find-leads

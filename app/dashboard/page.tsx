@@ -8,14 +8,14 @@ import PipelinePanel from "../../components/dashboard/PipelinePanel";
 import LeadWorkspace from "../../components/dashboard/LeadWorkspace";
 import OperationsPanel from "../../components/dashboard/OperationsPanel";
 import CommandPalette from "../../components/dashboard/CommandPalette";
-import { useLeadSparkWorkspace } from "../../hooks/useLeadSparkWorkspace";
+import { useLeadToClientWorkspace } from "../../hooks/useLeadToClientWorkspace";
 import { dailyBrief } from "../../lib/domain/brief";
 import { sampleLeads } from "../../lib/domain/sample-data";
 
 export default function DashboardPage() {
   const [toast, setToast] = useState("");
   const notify = useCallback((message: string) => { setToast(message); window.setTimeout(() => setToast(""), 2600); }, []);
-  const workspace = useLeadSparkWorkspace(notify);
+  const workspace = useLeadToClientWorkspace(notify);
   const { leads, drafts, suppression, liveNeon, selectedId, setSelectedId } = workspace;
   const [reply, setReply] = useState("");
   const [csv, setCsv] = useState("company,website,email,contactName\nNew Sample Clinic,https://new-sample-clinic.test,hello@new-sample-clinic.test,");
@@ -62,7 +62,7 @@ export default function DashboardPage() {
         <PipelinePanel leads={leads} pipeline={pipeline} liveNeon={liveNeon} />
         <LeadWorkspace leads={leads} filtered={filtered} selected={selected} selectedId={selectedId} setSelectedId={setSelectedId} query={query} setQuery={setQuery} stage={stage} setStage={setStage} drafts={drafts} suppression={suppression} updateDraft={updateDraft} />
         <OperationsPanel csv={csv} setCsv={setCsv} leads={leads} suppression={suppression} reply={reply} setReply={setReply} manualLog={manualLog} setManualLog={setManualLog} />
-        <footer className="footer-card"><Logo size={38} /><div><strong>LeadSpark</strong><span>Evidence first. Approval always. Built for medical clinic growth.</span></div><a href="#overview">Back to top <ArrowUpRight size={16} /></a></footer>
+        <footer className="footer-card"><Logo size={38} /><div><strong>LeadToClient</strong><span>Evidence first. Approval always. Built for medical clinic growth.</span></div><a href="#overview">Back to top <ArrowUpRight size={16} /></a></footer>
       </main>
       <CommandPalette open={palette} close={() => setPalette(false)} query={query} setQuery={setQuery} leads={leads} select={setSelectedId} />
       <AnimatePresence>{toast && <motion.div className="toast" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }}><CheckCircle2 size={18} />{toast}</motion.div>}</AnimatePresence>

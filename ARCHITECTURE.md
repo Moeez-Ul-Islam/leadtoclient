@@ -1,4 +1,4 @@
-# LeadSpark Architecture
+# LeadToClient Architecture
 
 ## Current layers
 

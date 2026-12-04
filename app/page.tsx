@@ -3,7 +3,7 @@ import { ArrowRight, Bot, CheckCircle2, Gauge, SearchCheck, ShieldCheck, Sparkle
 
 export default function HomePage() {
   return <main className="hero"><section className="hero-card">
-    <div className="brand"><Logo /><div><strong>LeadSpark</strong><small>Medical clinic sales system</small></div></div>
+    <div className="brand"><Logo /><div><strong>LeadToClient</strong><small>Medical clinic sales system</small></div></div>
     <div className="eyebrow"><Sparkles size={15} /> Evidence first outreach</div>
     <h1>Find clinics. Prove fit. Approve every message.</h1>
     <p className="lead">Lead discovery, company research, enrichment, ICP scoring, outreach drafting, approval, email testing, reply sync, follow-up, and daily prioritization in one calm workspace.</p>
