@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Activity, ArrowUpRight, Bell, Bot, CalendarClock, CheckCircle2, ChevronRight, CircleGauge, ClipboardCheck, FileUp, Inbox, LayoutDashboard, Mail, MessageSquareText, Moon, Search, ShieldCheck, Sparkles, Sun, Target, Users, X } from "lucide-react";
+import { Activity, ArrowUpRight, Bell, Bot, CalendarClock, CheckCircle2, ChevronRight, CircleGauge, ClipboardCheck, FileUp, Inbox, LayoutDashboard, Mail, MessageSquareText, Moon, Search, Send, ShieldCheck, Sparkles, Sun, Target, UserPlus, Users, X } from "lucide-react";
 import Logo from "../../components/Logo";
 import { sampleLeads, sampleDrafts, sampleSuppression } from "../../lib/domain/sample-data";
 import { scoreLead, draftEmail, draftLinkedIn, classifyReply, dailyBrief, csvDryRun, parseCsv, sendGuard } from "../../lib/domain/core";
@@ -68,7 +68,9 @@ export default function DashboardPage() {
         </section>
         <section className="card section pipeline-card">
           <div className="section-head"><div><div className="eyebrow"><Activity size={15} /> Pipeline intelligence</div><h2>Where every clinic stands</h2></div><span className="badge">Live sample model</span></div>
-          <div className="pipeline">{pipeline.map((item, index) => <div className="pipeline-step" key={item.name}><div className="pipeline-bar"><motion.span initial={{ height: 0 }} animate={{ height: `${Math.max(18, item.count * 42)}%` }} transition={{ delay: 0.2 + index * 0.12, duration: 0.7 }} /></div><strong>{item.count}</strong><span>{item.name}</span>{index < pipeline.length - 1 && <ChevronRight className="pipeline-arrow" />}</div>)}</div>
+          <div className="pipeline-summary"><div><strong>{sampleLeads.length}</strong><span>clinics in pipeline</span></div><div><strong>{Math.round((pipeline[2].count / Math.max(1, sampleLeads.length)) * 100)}%</strong><span>reached contacted</span></div><div><strong>{pipeline[3].count}</strong><span>replies received</span></div></div>
+          <div className="pipeline">{pipeline.map((item, index) => { const icons = [UserPlus, Search, Send, MessageSquareText]; const Icon = icons[index]; const percent = Math.round((item.count / Math.max(1, sampleLeads.length)) * 100); return <motion.div className="pipeline-step" key={item.name} initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.1 }}><div className="pipeline-node"><Icon size={22} /></div><div className="pipeline-bar"><motion.span initial={{ height: 0 }} animate={{ height: `${Math.max(14, percent)}%` }} transition={{ delay: 0.25 + index * 0.12, duration: 0.8 }} /><div className="pipeline-value"><strong>{item.count}</strong><small>{percent}% of pipeline</small></div></div><span className="pipeline-label">{item.name}</span><small className="pipeline-help">{["Fresh clinics to research", "Evidence and ICP ready", "Outreach in progress", "Conversations started"][index]}</small>{index < pipeline.length - 1 && <ChevronRight className="pipeline-arrow" />}</motion.div>; })}</div>
+          <div className="pipeline-track"><motion.span initial={{ width: 0 }} animate={{ width: "66%" }} transition={{ duration: 1, delay: 0.4 }} /></div><div className="pipeline-track-labels"><span>Discovery</span><span>Research</span><span>Outreach</span><span>Reply</span></div>
         </section>
         <div className="grid dashboard-grid">
           <div className="lead-column"><section className="card section" id="leads">

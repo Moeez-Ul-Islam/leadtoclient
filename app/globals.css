@@ -132,3 +132,16 @@ a:hover{color:var(--primary)}html[data-theme="dark"] a{color:#67e8f9}html[data-t
 .main>.grid:last-of-type>.section:last-child{border-left:1px solid var(--border)}
 .section{padding:30px}.section h2{margin-bottom:8px}
 @media(max-width:1180px){.lead-column,.workspace-column,.main>.grid:last-of-type{grid-template-columns:1fr}.lead-column>.research-queue,.workspace-column>#approvals,.main>.grid:last-of-type>.section:last-child{border-left:0;border-top:1px solid var(--border)}}
+
+/* Enhanced pipeline intelligence */
+.pipeline-card{background:linear-gradient(145deg,var(--panel-strong),rgba(236,254,255,.72))}
+html[data-theme="dark"] .pipeline-card{background:linear-gradient(145deg,rgba(8,38,49,.95),rgba(5,25,34,.88))}
+.pipeline-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 8px}.pipeline-summary div{padding:16px 18px;border:1px solid var(--border);border-radius:17px;background:var(--panel)}.pipeline-summary strong{display:block;font-family:var(--font-jakarta);font-size:30px}.pipeline-summary span{color:var(--muted)}
+.pipeline{margin-top:34px}.pipeline-node{width:52px;height:52px;margin:0 auto -26px;position:relative;z-index:3;display:grid;place-items:center;border-radius:50%;color:#fff;background:linear-gradient(135deg,var(--primary),var(--accent));box-shadow:0 14px 32px rgba(8,145,178,.30),0 0 0 7px var(--panel-strong)}
+.pipeline-bar{height:168px;position:relative;border-radius:22px;background:linear-gradient(180deg,rgba(34,211,238,.10),rgba(22,163,74,.05))}
+.pipeline-bar>span{position:absolute;left:0;right:0;bottom:0}
+.pipeline-value{position:absolute;inset:auto 0 18px;z-index:2;display:grid;place-items:center;color:#fff;text-shadow:0 2px 14px rgba(3,20,27,.35)}.pipeline-value strong{font-size:38px;margin:0}.pipeline-value small{font-weight:750}
+.pipeline-label{display:block;margin-top:16px;font-family:var(--font-jakarta);font-size:19px;font-weight:800;text-transform:capitalize}.pipeline-help{display:block;color:var(--muted);margin-top:4px}.pipeline-arrow{top:96px}
+.pipeline-track{height:10px;margin-top:30px;border-radius:99px;background:rgba(8,145,178,.13);overflow:hidden}.pipeline-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0891b2,#22d3ee,#16a34a);box-shadow:0 0 22px rgba(34,211,238,.65)}
+.pipeline-track-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:700;margin-top:9px}
+@media(max-width:700px){.pipeline-summary{grid-template-columns:1fr}.pipeline-track-labels{font-size:11px}}
