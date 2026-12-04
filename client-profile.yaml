@@ -1,0 +1,23 @@
+market: medical clinics
+offer: AI receptionist and AI automation for clinics
+website: unknown
+industries:
+  - medical clinics
+  - dental clinics
+company_sizes: unknown
+roles:
+  - clinic owner
+  - practice manager
+  - operations manager
+geography: unknown
+signals:
+  - clinic publishes appointment or reception information
+  - clinic has a public website
+  - clinic lists multiple services or locations
+disqualifiers:
+  - not a medical or dental clinic
+  - no public evidence the clinic is active
+  - contact is on the suppression list
+notes:
+  - Unknown details remain unknown until Moeez confirms them.
+  - No paid lead database is used.

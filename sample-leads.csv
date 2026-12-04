@@ -1,0 +1,5 @@
+company,website,email,contactName
+Example Family Clinic,https://www.example-clinic.test,HELLO@example-clinic.test,Ayesha Khan
+New Sample Clinic,https://new-sample-clinic.test,hello@new-sample-clinic.test,
+Blocked Clinic,https://suppressed-clinic.test,hello@suppressed-clinic.test,
+Bad Row,,not-an-email,
