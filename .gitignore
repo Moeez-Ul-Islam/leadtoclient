@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.env
+.env.local
+.env.*.local
+*.db
+*.sqlite
+*.sqlite3
+data/
+real-data/
+coverage/
+.DS_Store
+
+out/
+*.tsbuildinfo
