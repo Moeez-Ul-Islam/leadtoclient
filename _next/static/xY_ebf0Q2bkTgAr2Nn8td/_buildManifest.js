@@ -3,8 +3,8 @@ self.__BUILD_MANIFEST = {
     "afterFiles": [],
     "beforeFiles": [
       {
-        "source": "/leadspark//_next/:path+",
-        "destination": "/leadspark/_next/:path+"
+        "source": "/leadtoclient//_next/:path+",
+        "destination": "/leadtoclient/_next/:path+"
       }
     ],
     "fallback": []
