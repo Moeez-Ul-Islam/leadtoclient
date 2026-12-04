@@ -1,4 +1,4 @@
 :HL["/leadspark/_next/static/chunks/3kpbzg_ms77-w.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"98f4C1SjPYU2uNOnbsoyl","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"L-5S-9cgoZ-WKQKpokFGz","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
