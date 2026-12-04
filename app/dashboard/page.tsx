@@ -1,85 +1,113 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { Activity, ArrowUpRight, Bell, Bot, CalendarClock, CheckCircle2, ChevronRight, CircleGauge, ClipboardCheck, FileUp, Inbox, LayoutDashboard, Mail, MessageSquareText, Moon, Search, ShieldCheck, Sparkles, Sun, Target, Users, X } from "lucide-react";
 import Logo from "../../components/Logo";
 import { sampleLeads, sampleDrafts, sampleSuppression } from "../../lib/domain/sample-data";
 import { scoreLead, draftEmail, draftLinkedIn, classifyReply, dailyBrief, csvDryRun, parseCsv, sendGuard } from "../../lib/domain/core";
+
+const nav = [
+  ["Overview", LayoutDashboard, "#overview"], ["Leads & research", Users, "#leads"], ["Approvals", ClipboardCheck, "#approvals"],
+  ["CSV import", FileUp, "#import"], ["Replies", Inbox, "#replies"], ["Login", ShieldCheck, "../login/"],
+] as const;
 
 export default function DashboardPage() {
   const [drafts, setDrafts] = useState(sampleDrafts);
   const [reply, setReply] = useState("");
   const [csv, setCsv] = useState("company,website,email,contactName\nNew Sample Clinic,https://new-sample-clinic.test,hello@new-sample-clinic.test,");
   const [manualLog, setManualLog] = useState("");
+  const [query, setQuery] = useState("");
+  const [stage, setStage] = useState("all");
+  const [selectedId, setSelectedId] = useState(sampleLeads[0].id);
+  const [dark, setDark] = useState(false);
+  const [palette, setPalette] = useState(false);
+  const [toast, setToast] = useState("");
   const brief = useMemo(() => dailyBrief(sampleLeads, drafts, new Date("2026-12-04T12:00:00+05:00")), [drafts]);
   const classification = reply ? classifyReply(reply) : undefined;
   const csvPreview = csvDryRun(parseCsv(csv), sampleLeads, sampleSuppression);
+  const filtered = sampleLeads.filter((lead) => (stage === "all" || lead.stage === stage) && `${lead.company} ${lead.description} ${lead.location}`.toLowerCase().includes(query.toLowerCase()));
+  const selected = sampleLeads.find((lead) => lead.id === selectedId) || sampleLeads[0];
+  const selectedScore = scoreLead(selected);
+  const selectedEmail = draftEmail(selected);
+  const selectedLinkedIn = draftLinkedIn(selected);
+  const pipeline = ["new", "enriched", "contacted", "replied"].map((name) => ({ name, count: sampleLeads.filter((x) => x.stage === name).length }));
   const stats = [
-    ["Clinic leads", sampleLeads.length, "Invented sample records"],
-    ["Pending approvals", brief.pendingApprovals.length, "Exact draft approval required"],
-    ["Due follow-ups", brief.dueFollowUps.length, brief.dueFollowUps.map((x) => x.company).join(", ") || "Nothing due"],
-    ["Replies", brief.replies.length, "Reply sync ready after mailbox connect"],
+    { label: "Clinic leads", value: sampleLeads.length, help: "Evidence-backed sample pipeline", icon: Users },
+    { label: "Pending approvals", value: brief.pendingApprovals.length, help: "Exact draft approval required", icon: ClipboardCheck },
+    { label: "Due follow-ups", value: brief.dueFollowUps.length, help: brief.dueFollowUps.map((x) => x.company).join(", ") || "Nothing due", icon: CalendarClock },
+    { label: "Replies", value: brief.replies.length, help: "Connect mailbox to sync", icon: MessageSquareText },
   ];
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") { event.preventDefault(); setPalette((v) => !v); }
+      if (event.key === "Escape") setPalette(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [dark]);
+  function notify(message: string) { setToast(message); window.setTimeout(() => setToast(""), 2600); }
   return (
     <div className="shell">
       <aside className="sidebar">
-        <div className="brand"><Logo /><div><strong>LeadSpark</strong><small>Medical clinic sales</small></div></div>
+        <div className="brand"><Logo /><div><strong>LeadSpark</strong><small>Clinic growth OS</small></div></div>
+        <button className="command-trigger" onClick={() => setPalette(true)}><Search size={18} /> Search workspace <kbd>Ctrl K</kbd></button>
         <nav className="nav" aria-label="Dashboard">
-          <a className="active" href="#overview">Overview <span>{sampleLeads.length}</span></a>
-          <a href="#leads">Leads & research <span>{sampleLeads.length}</span></a>
-          <a href="#approvals">Approvals <span>{brief.pendingApprovals.length}</span></a>
-          <a href="#import">CSV import</a>
-          <a href="#replies">Replies</a>
-          <a href="../login/">Login</a>
+          {nav.map(([label, Icon, href], index) => <a key={label} className={index === 0 ? "active" : ""} href={href}><span className="nav-label"><Icon size={18} />{label}</span>{index < 3 && <span>{index === 0 ? sampleLeads.length : index === 1 ? sampleLeads.length : brief.pendingApprovals.length}</span>}</a>)}
         </nav>
-        <div className="side-note"><strong>Safe mode</strong><br />TEST_MODE is on. Nothing sends without exact approval, suppression check, allowlist check, preview, and confirmation.</div>
+        <div className="ai-panel"><div className="ai-orb"><Bot size={22} /></div><strong>AI operator</strong><p>Evidence first. Approval always. No invented clinic facts.</p><span className="badge">Safe mode active</span></div>
+        <div className="side-note"><ShieldCheck size={18} /><div><strong>Protected sending</strong><br />TEST_MODE, suppression, allowlist, preview, and confirmation stay on.</div></div>
       </aside>
       <main className="main" id="overview">
         <header className="topbar">
-          <div><div className="eyebrow">Daily command center</div><h1>Clinic pipeline, clearly in view.</h1><p className="lead">Research medical clinics, score fit from evidence, approve outreach, and follow up without losing the thread.</p></div>
-          <div className="pill"><span className="dot" /> Sample workspace</div>
+          <div><div className="eyebrow"><Sparkles size={15} /> Daily command center</div><h1>Clinic pipeline,<br />clearly in view.</h1><p className="lead">Research medical clinics, score fit from evidence, approve outreach, and follow up without losing the thread.</p></div>
+          <div className="top-actions"><button className="icon-button secondary" aria-label="Notifications" onClick={() => notify("No new notifications in sample workspace")}><Bell size={19} /></button><button className="icon-button secondary" aria-label="Toggle theme" onClick={() => setDark(!dark)}>{dark ? <Sun size={19} /> : <Moon size={19} />}</button><div className="pill"><span className="dot" /> Sample workspace</div></div>
         </header>
         <section className="stats" aria-label="Daily brief">
-          {stats.map(([label, value, help]) => <article className="card" key={label}><div className="stat-label">{label}</div><div className="stat-value">{value}</div><div className="stat-help">{help}</div></article>)}
+          {stats.map(({ label, value, help, icon: Icon }, index) => <motion.article className="card stat-card" key={label} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.08 }}><div className="stat-icon"><Icon size={21} /></div><div className="stat-label">{label}</div><div className="stat-value">{value}</div><div className="stat-help">{help}</div></motion.article>)}
+        </section>
+        <section className="card section pipeline-card">
+          <div className="section-head"><div><div className="eyebrow"><Activity size={15} /> Pipeline intelligence</div><h2>Where every clinic stands</h2></div><span className="badge">Live sample model</span></div>
+          <div className="pipeline">{pipeline.map((item, index) => <div className="pipeline-step" key={item.name}><div className="pipeline-bar"><motion.span initial={{ height: 0 }} animate={{ height: `${Math.max(18, item.count * 42)}%` }} transition={{ delay: 0.2 + index * 0.12, duration: 0.7 }} /></div><strong>{item.count}</strong><span>{item.name}</span>{index < pipeline.length - 1 && <ChevronRight className="pipeline-arrow" />}</div>)}</div>
         </section>
         <div className="grid">
           <section className="card section" id="leads">
-            <h2>Leads, research & scoring</h2>
-            <p className="muted">Every score is tied to evidence. Unknown stays unknown.</p>
-            {sampleLeads.map((lead) => { const score = scoreLead(lead); const email = draftEmail(lead); const li = draftLinkedIn(lead); return (
-              <article className="lead-card" key={lead.id}>
-                <div className="lead-head"><div><span className="badge">{lead.stage}</span><h3>{lead.company}</h3><p className="muted">{lead.description} · {lead.location || "Location unknown"}</p></div><div className="score"><strong>{score.disqualified ? "DQ" : score.score}</strong><span>ICP score</span></div></div>
-                <p><strong>Evidence:</strong> {lead.evidence.map((e) => <span key={e.sourceUrl}>{e.claim} (<a href={e.sourceUrl}>source</a>, {e.researchedAt})</span>)}</p>
+            <div className="section-head"><div><div className="eyebrow"><Target size={15} /> Evidence engine</div><h2>Leads, research & scoring</h2></div><span className="badge">{filtered.length} shown</span></div>
+            <div className="toolbar"><label className="search-box"><Search size={18} /><input aria-label="Search leads" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search clinics, services, locations" /></label><div className="filter-row">{["all", "new", "enriched", "contacted"].map((item) => <button key={item} className={stage === item ? "chip active" : "chip"} onClick={() => setStage(item)}>{item}</button>)}</div></div>
+            <AnimatePresence mode="popLayout">{filtered.map((lead) => { const score = scoreLead(lead); return (
+              <motion.article layout className={`lead-card ${selectedId === lead.id ? "selected" : ""}`} key={lead.id} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.98 }}>
+                <button className="lead-select" onClick={() => setSelectedId(lead.id)} aria-label={`Open ${lead.company}`}>
+                  <div className="lead-head"><div><span className="badge">{lead.stage}</span><h3>{lead.company}</h3><p className="muted">{lead.description} · {lead.location || "Location unknown"}</p></div><div className="score-ring" style={{ "--score": `${score.score * 3.6}deg` } as React.CSSProperties}><strong>{score.disqualified ? "DQ" : score.score}</strong><span>ICP</span></div></div>
+                </button>
+                <div className="evidence-line"><CheckCircle2 size={17} /><p>{lead.evidence.map((e) => <span key={e.sourceUrl}>{e.claim} (<a href={e.sourceUrl}>source</a>)</span>)}</p></div>
+                <div className="score-track"><motion.span initial={{ width: 0 }} whileInView={{ width: `${score.score}%` }} viewport={{ once: true }} transition={{ duration: 0.8 }} /></div>
                 <p className="muted"><strong>Unknown:</strong> {score.unknown.join(", ") || "none"}</p>
-                <details><summary>Email draft preview</summary><p><strong>{email.subject}</strong></p><pre>{email.body}</pre><p className="muted">{email.words} words · Spam flags: {email.spam.join(", ") || "none"}</p></details>
-                <details><summary>LinkedIn manual drafts</summary><p>{li.note}</p><p>{li.firstMessage}</p><p className="muted">{li.followUps.join(" / ")}</p></details>
-              </article>); })}
+              </motion.article>); })}</AnimatePresence>
+            {!filtered.length && <div className="empty-state"><Search size={28} /><strong>No clinics match this view.</strong><span>Clear the search or choose another stage.</span></div>}
           </section>
           <div>
+            <section className="card section detail-panel">
+              <div className="eyebrow"><CircleGauge size={15} /> Selected clinic</div><h2>{selected.company}</h2><p className="muted">{selected.contactName ? `${selected.contactName} · ${selected.contactRole}` : "Named contact unknown"}</p>
+              <div className="detail-score"><strong>{selectedScore.score}</strong><span>evidence score / 100</span></div>
+              <div className="breakdown">{selectedScore.breakdown.map((item) => <div key={item.criterion}><span>{item.criterion}</span><strong>{item.points}/{item.max}</strong></div>)}</div>
+              <details open><summary>Email draft</summary><p><strong>{selectedEmail.subject}</strong></p><pre>{selectedEmail.body}</pre><p className="muted">{selectedEmail.words} words · Spam flags: {selectedEmail.spam.join(", ") || "none"}</p></details>
+              <details><summary>LinkedIn manual drafts</summary><p>{selectedLinkedIn.note}</p><p>{selectedLinkedIn.firstMessage}</p><p className="muted">{selectedLinkedIn.followUps.join(" / ")}</p></details>
+            </section>
             <section className="card section" id="approvals">
-              <h2>Approval queue</h2>
-              {drafts.map((d) => <div key={d.id}>
-                <span className="badge">{d.status}</span><h3>{d.subject}</h3><p>{d.body}</p>
-                <div className="actions"><button onClick={() => setDrafts(drafts.map((x) => x.id === d.id ? { ...x, status: "approved" } : x))}>Approve exact draft</button><button className="danger" onClick={() => setDrafts(drafts.map((x) => x.id === d.id ? { ...x, status: "rejected" } : x))}>Reject</button></div>
-                <p className="notice warning"><strong>Send guard:</strong> {sendGuard({ draft: d, lead: sampleLeads[0], suppression: sampleSuppression, testMode: true, allowlist: [], confirmed: true }) || "ready for confirmed test send"}</p>
-              </div>)}
+              <div className="eyebrow"><ClipboardCheck size={15} /> Human approval</div><h2>Approval queue</h2>
+              {drafts.map((d) => <div key={d.id}><span className="badge">{d.status}</span><h3>{d.subject}</h3><p>{d.body}</p><div className="actions"><button onClick={() => { setDrafts(drafts.map((x) => x.id === d.id ? { ...x, status: "approved" } : x)); notify("Exact draft approved"); }}>Approve exact draft</button><button className="danger" onClick={() => { setDrafts(drafts.map((x) => x.id === d.id ? { ...x, status: "rejected" } : x)); notify("Draft rejected"); }}>Reject</button></div><p className="notice warning"><strong>Send guard:</strong> {sendGuard({ draft: d, lead: sampleLeads[0], suppression: sampleSuppression, testMode: true, allowlist: [], confirmed: true }) || "ready for confirmed test send"}</p></div>)}
             </section>
-            <section className="card section">
-              <h2>Today’s priorities</h2>
-              <p><strong>Follow up:</strong> {brief.dueFollowUps.map((x) => x.company).join(", ") || "none"}</p>
-              <p><strong>Stalled:</strong> {brief.stalled.map((x) => x.company).join(", ") || "none"}</p>
-              <p className="muted">Priorities come only from CRM records. No invented activity or metrics.</p>
-            </section>
-            <section className="card section">
-              <h2>Email connection</h2>
-              <p>Zernio client is ready from the official OpenAPI spec. Connect a mailbox to enable approved sending and reply sync.</p>
-              <span className="badge">Not connected yet</span>
-            </section>
+            <section className="card section"><div className="eyebrow"><Mail size={15} /> Mailbox</div><h2>Email connection</h2><p>Zernio client is ready from the official OpenAPI spec. Connect a mailbox to enable approved sending and reply sync.</p><span className="badge">Not connected yet</span></section>
           </div>
         </div>
         <div className="grid">
-          <section className="card section" id="import"><h2>CSV import dry run</h2><label htmlFor="csv">CSV data</label><textarea id="csv" value={csv} onChange={(e) => setCsv(e.target.value)} rows={5} /><ul>{csvPreview.map((x, i) => <li key={i}><strong>{x.row.company}</strong>: {x.status}{x.reason ? ` (${x.reason})` : ""}</li>)}</ul><p className="muted">Preview only. Confirm before import.</p></section>
-          <section className="card section" id="replies"><h2>Reply classification</h2><label htmlFor="reply">Sample reply</label><textarea id="reply" value={reply} onChange={(e) => setReply(e.target.value)} rows={3} placeholder="Paste a sample reply" />{classification && <p className="notice"><strong>{classification.label}</strong> · confidence {classification.confidence} · evidence: {classification.evidence}</p>}<label htmlFor="linkedin">Manual LinkedIn reply log</label><textarea id="linkedin" value={manualLog} onChange={(e) => setManualLog(e.target.value)} rows={3} placeholder="Paste LinkedIn reply manually. No LinkedIn automation." />{manualLog && <p className="notice">Ready to log after confirmation. Stage will not change automatically.</p>}</section>
+          <section className="card section" id="import"><div className="eyebrow"><FileUp size={15} /> Safe import</div><h2>CSV dry run</h2><label htmlFor="csv">CSV data</label><textarea id="csv" value={csv} onChange={(e) => setCsv(e.target.value)} rows={5} /><ul className="result-list">{csvPreview.map((x, i) => <li key={i}><strong>{x.row.company}</strong><span className="badge">{x.status}</span>{x.reason && <small>{x.reason}</small>}</li>)}</ul><p className="muted">Preview only. Confirm before import.</p></section>
+          <section className="card section" id="replies"><div className="eyebrow"><Inbox size={15} /> Reply intelligence</div><h2>Classify replies</h2><label htmlFor="reply">Sample reply</label><textarea id="reply" value={reply} onChange={(e) => setReply(e.target.value)} rows={3} placeholder="Paste a sample reply" />{classification && <p className="notice"><strong>{classification.label}</strong> · confidence {classification.confidence} · evidence: {classification.evidence}</p>}<label htmlFor="linkedin">Manual LinkedIn reply log</label><textarea id="linkedin" value={manualLog} onChange={(e) => setManualLog(e.target.value)} rows={3} placeholder="Paste LinkedIn reply manually. No LinkedIn automation." />{manualLog && <p className="notice">Ready to log after confirmation. Stage will not change automatically.</p>}</section>
         </div>
+        <footer className="footer-card"><Logo size={38} /><div><strong>LeadSpark</strong><span>Evidence first. Approval always. Built for medical clinic growth.</span></div><a href="#overview">Back to top <ArrowUpRight size={16} /></a></footer>
       </main>
+      <AnimatePresence>{palette && <motion.div className="palette-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setPalette(false)}><motion.div className="command-palette" initial={{ opacity: 0, y: 24, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 16 }} onClick={(e) => e.stopPropagation()}><div className="palette-head"><Search /><input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search clinics or jump to a workspace area" /><button className="icon-button secondary" onClick={() => setPalette(false)} aria-label="Close command palette"><X /></button></div>{sampleLeads.map((lead) => <button className="palette-item" key={lead.id} onClick={() => { setSelectedId(lead.id); setPalette(false); document.querySelector("#leads")?.scrollIntoView({ behavior: "smooth" }); }}><Users size={18} /><span><strong>{lead.company}</strong><small>{lead.stage} · ICP {scoreLead(lead).score}</small></span><ChevronRight /></button>)}</motion.div></motion.div>}</AnimatePresence>
+      <AnimatePresence>{toast && <motion.div className="toast" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }}><CheckCircle2 size={18} />{toast}</motion.div>}</AnimatePresence>
     </div>
   );
 }
