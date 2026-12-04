@@ -92,7 +92,7 @@ export default function DashboardPage() {
             </div>
             <p className="muted">Open each clinic website, capture the source URL, and keep unknown fields unknown until evidence confirms them.</p>
           </section></div>
-          <div>
+          <div className="workspace-column">
             <section className="card section detail-panel">
               <div className="eyebrow"><CircleGauge size={15} /> Selected clinic</div><h2>{selected.company}</h2><p className="muted">{selected.contactName ? `${selected.contactName} · ${selected.contactRole}` : "Named contact unknown"}</p>
               <div className="detail-score"><strong>{selectedScore.score}</strong><span>evidence score / 100</span></div>
