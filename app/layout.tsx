@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import "./globals.css";
+import MotionEffects from "../components/MotionEffects";
 
 export const metadata = {
   title: "LeadSpark",
@@ -10,7 +11,7 @@ export const metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body><MotionEffects />{children}</body>
     </html>
   );
 }
