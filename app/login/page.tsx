@@ -11,9 +11,13 @@ export default function LoginPage() {
   const [message, setMessage] = useState("");
   async function submit() {
     setMessage("Working...");
-    const result = mode === "sign-up"
-      ? await neonClient.auth.signUp.email({ name, email, password })
-      : await neonClient.auth.signIn.email({ email, password });
+    let result;
+    try {
+      result = await Promise.race([
+        mode === "sign-up" ? neonClient.auth.signUp.email({ name, email, password }) : neonClient.auth.signIn.email({ email, password }),
+        new Promise((_, reject) => window.setTimeout(() => reject(new Error("Request timed out. Please try again.")), 20000)),
+      ]) as Awaited<ReturnType<typeof neonClient.auth.signIn.email>>;
+    } catch (error) { setMessage(error instanceof Error ? error.message : "Authentication failed."); return; }
     if (result.error) { setMessage(result.error.message || "Authentication failed."); return; }
     window.location.href = "../dashboard/";
   }
