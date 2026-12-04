@@ -70,8 +70,8 @@ export default function DashboardPage() {
           <div className="section-head"><div><div className="eyebrow"><Activity size={15} /> Pipeline intelligence</div><h2>Where every clinic stands</h2></div><span className="badge">Live sample model</span></div>
           <div className="pipeline">{pipeline.map((item, index) => <div className="pipeline-step" key={item.name}><div className="pipeline-bar"><motion.span initial={{ height: 0 }} animate={{ height: `${Math.max(18, item.count * 42)}%` }} transition={{ delay: 0.2 + index * 0.12, duration: 0.7 }} /></div><strong>{item.count}</strong><span>{item.name}</span>{index < pipeline.length - 1 && <ChevronRight className="pipeline-arrow" />}</div>)}</div>
         </section>
-        <div className="grid">
-          <section className="card section" id="leads">
+        <div className="grid dashboard-grid">
+          <div className="lead-column"><section className="card section" id="leads">
             <div className="section-head"><div><div className="eyebrow"><Target size={15} /> Evidence engine</div><h2>Leads, research & scoring</h2></div><span className="badge">{filtered.length} shown</span></div>
             <div className="toolbar"><label className="search-box"><Search size={18} /><input aria-label="Search leads" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search clinics, services, locations" /></label><div className="filter-row">{["all", "new", "enriched", "contacted"].map((item) => <button key={item} className={stage === item ? "chip active" : "chip"} onClick={() => setStage(item)}>{item}</button>)}</div></div>
             <AnimatePresence mode="popLayout">{filtered.map((lead) => { const score = scoreLead(lead); return (
@@ -85,6 +85,13 @@ export default function DashboardPage() {
               </motion.article>); })}</AnimatePresence>
             {!filtered.length && <div className="empty-state"><Search size={28} /><strong>No clinics match this view.</strong><span>Clear the search or choose another stage.</span></div>}
           </section>
+          <section className="card section research-queue">
+            <div className="eyebrow"><Search size={15} /> Research queue</div><h2>Next evidence to collect</h2>
+            <div className="queue-list">
+              {sampleLeads.map((lead) => { const score = scoreLead(lead); return <button key={lead.id} className="queue-item" onClick={() => setSelectedId(lead.id)}><span><strong>{lead.company}</strong><small>{score.unknown.length ? `Verify: ${score.unknown.slice(0, 2).join(", ")}` : "Evidence complete"}</small></span><span className="badge">{score.score} ICP</span></button>; })}
+            </div>
+            <p className="muted">Open each clinic website, capture the source URL, and keep unknown fields unknown until evidence confirms them.</p>
+          </section></div>
           <div>
             <section className="card section detail-panel">
               <div className="eyebrow"><CircleGauge size={15} /> Selected clinic</div><h2>{selected.company}</h2><p className="muted">{selected.contactName ? `${selected.contactName} · ${selected.contactRole}` : "Named contact unknown"}</p>

@@ -101,3 +101,6 @@ html[data-theme="dark"] .notice{background:rgba(22,163,74,.16);color:#bbf7d0}
 html[data-theme="dark"] .notice.warning{background:rgba(245,158,11,.16);color:#fde68a}
 html[data-theme="dark"] details[open]{background:rgba(8,145,178,.12)}
 a:hover{color:var(--primary)}html[data-theme="dark"] a{color:#67e8f9}html[data-theme="dark"] a:hover{color:#a5f3fc}
+
+/* Balanced dashboard columns */
+.dashboard-grid{align-items:start}.lead-column{display:grid;gap:22px;min-width:0}.dashboard-grid>.card,.dashboard-grid>div{min-width:0}.research-queue{margin-top:0}.queue-list{display:grid;gap:10px;margin:18px 0}.queue-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--border);box-shadow:none}.queue-item:hover{background:var(--secondary-hover);color:var(--ink);border-color:var(--hover-border)}.queue-item span:first-child{display:grid;gap:3px}.queue-item small{color:var(--muted);font-weight:550}
