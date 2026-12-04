@@ -24,7 +24,7 @@ export default function DashboardPage() {
   const [stage, setStage] = useState("all");
   const [dark, setDark] = useState(false);
   const [palette, setPalette] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const brief = useMemo(() => dailyBrief(leads, drafts), [leads, drafts]);
   const filtered = leads.filter((lead) => (stage === "all" || lead.stage === stage) && `${lead.company} ${lead.description} ${lead.location}`.toLowerCase().includes(query.toLowerCase()));
   const selected = leads.find((lead) => lead.id === selectedId) || leads[0] || sampleLeads[0];
