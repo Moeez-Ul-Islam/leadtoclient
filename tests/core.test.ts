@@ -37,3 +37,17 @@ test("zernio fake client uses verified endpoints and does not retry send", async
   await client.listAccounts(); await client.sendEmail({ accountId:"a1", to:"hello@example.test", subject:"Test", text:"Hello" });
   assert.ok(calls[0].endsWith("/v1/accounts")); assert.ok(calls[1].endsWith("/v1/email/messages"));
 });
+import { mapWorkspace } from "../lib/data/workspace-repository";
+test("workspace mapping joins companies contacts evidence drafts and suppression", () => {
+  const workspace = mapWorkspace(
+    [{ id: "company-1", name: "Example Clinic", website: "https://example.test", description: null, location: "Austin" }],
+    [{ id: "contact-1", company_id: "company-1", name: "Ayesha", role: "Manager", email: "hello@example.test", email_source_url: "https://example.test/contact", email_kind: "shared", linkedin_url: null, stage: "new", follow_up_at: null, last_activity_at: null }],
+    [{ id: "evidence-1", company_id: "company-1", contact_id: null, claim: "lists appointments", source_url: "https://example.test", researched_at: "2026-12-04" }],
+    [{ id: "draft-1", contact_id: "contact-1", channel: "email", subject: "Help", body: "Body", status: "draft" }],
+    [{ normalized_value: "blocked@example.test" }],
+  );
+  assert.equal(workspace.leads[0].company, "Example Clinic");
+  assert.equal(workspace.leads[0].evidence[0].claim, "lists appointments");
+  assert.equal(workspace.drafts[0].leadId, "contact-1");
+  assert.deepEqual(workspace.suppression, ["blocked@example.test"]);
+});

@@ -18,7 +18,8 @@ Completed in code:
 - Reply classification including Roman Urdu opt-outs
 - Manual LinkedIn reply log preview
 - Follow-up and daily brief logic
-- Tests for duplicates, scoring, classification, CSV, send guard, draft length, and fake Zernio client
+- Tests for duplicates, scoring, classification, CSV, send guard, draft length, workspace mapping, and fake Zernio client
+- Architecture refactor: dashboard panels, workspace hook, typed Neon repository with bounded queries, split domain modules, server-only approved-send service, Supabase leftovers removed, ARCHITECTURE.md added
 
 Blocked on Moeez or external accounts:
 - The public dashboard shows invented sample data until Moeez creates/signs in to his Neon Auth account. After sign-in it loads live Neon records, which are currently empty.
