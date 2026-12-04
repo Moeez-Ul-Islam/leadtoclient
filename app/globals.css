@@ -83,3 +83,21 @@ h1{font-weight:800;line-height:.98}h2{font-weight:800}h3{font-weight:750}
 button,.cta,input,textarea{font-family:var(--font-inter),sans-serif}
 pre,code,kbd,.score-ring span{font-family:var(--font-mono),"JetBrains Mono",monospace}
 .stat-value,.detail-score strong,.pipeline-step strong{font-variant-numeric:tabular-nums}
+
+/* Theme-safe hover states: one dominant surface per theme */
+:root{--hover-surface:#ecfeff;--hover-border:rgba(8,145,178,.42);--hover-shadow:0 24px 58px rgba(8,145,178,.16);--shine:rgba(255,255,255,.34);--secondary-hover:#f0fdfa}
+html[data-theme="dark"]{--hover-surface:#0a2b38;--hover-border:rgba(103,232,249,.48);--hover-shadow:0 24px 62px rgba(0,0,0,.42);--shine:rgba(103,232,249,.10);--secondary-hover:#0b2f3d}
+.card::before,.hero-card::before,.lead-card::before,.feature::before{background:linear-gradient(115deg,transparent 28%,var(--shine) 48%,transparent 64%)}
+.card:hover,.lead-card:hover,.feature:hover{border-color:var(--hover-border);box-shadow:var(--hover-shadow)}
+button::after,.cta::after{background:linear-gradient(110deg,transparent 32%,var(--shine),transparent 66%)}
+button.secondary:hover,.cta.secondary:hover,.command-trigger:hover,.chip:not(.active):hover,.palette-item:hover{background:var(--secondary-hover);color:var(--ink);border-color:var(--hover-border)}
+.nav a:hover{background:var(--hover-surface);color:var(--ink)}
+.nav span{background:var(--panel-strong);color:var(--muted)}
+button.danger:hover{background:#ffe4e6;color:#9f1239}
+html[data-theme="dark"] button.danger{background:rgba(159,18,57,.22);color:#fda4af;border-color:rgba(253,164,175,.35)}
+html[data-theme="dark"] button.danger:hover{background:rgba(159,18,57,.34);color:#fecdd3}
+html[data-theme="dark"] .badge,html[data-theme="dark"] .pill,html[data-theme="dark"] .score{background:rgba(8,145,178,.20);color:#a5f3fc}
+html[data-theme="dark"] .notice{background:rgba(22,163,74,.16);color:#bbf7d0}
+html[data-theme="dark"] .notice.warning{background:rgba(245,158,11,.16);color:#fde68a}
+html[data-theme="dark"] details[open]{background:rgba(8,145,178,.12)}
+a:hover{color:var(--primary)}html[data-theme="dark"] a{color:#67e8f9}html[data-theme="dark"] a:hover{color:#a5f3fc}
