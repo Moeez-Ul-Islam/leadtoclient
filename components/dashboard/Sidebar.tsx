@@ -5,7 +5,7 @@ export default function Sidebar({ open, setOpen, openPalette, leadCount, pending
   return (
       <aside className="sidebar">
         <div className="brand"><Logo /><div className="sidebar-text"><strong>LeadToClient</strong><small>Clinic growth OS</small></div><button className="sidebar-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Collapse sidebar" : "Expand sidebar"} title={open ? "Collapse sidebar" : "Expand sidebar"}>{open ? <PanelLeftClose size={19} /> : <PanelLeftOpen size={19} />}</button></div>
-        <button className="command-trigger" onClick={() => openPalette()} title="Search workspace"><Search size={18} /><span className="sidebar-text">Search workspace</span><kbd>Ctrl K</kbd></button>
+        <button className="command-trigger" onClick={() => openPalette()} title="Search workspace"><Search size={18} /><span className="sidebar-text">Search workspace</span></button>
         <nav className="nav" aria-label="Dashboard">
           {nav.map(([label, Icon, href], index) => <a key={label} className={index === 0 ? "active" : ""} href={href} title={label}><span className="nav-label"><Icon size={18} /><span className="sidebar-text">{label}</span></span>{index < 3 && <span>{index === 0 ? leadCount : index === 1 ? leadCount : pendingCount}</span>}</a>)}
         </nav>
