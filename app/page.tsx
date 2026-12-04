@@ -1,6 +1,8 @@
+import Logo from "../components/Logo";
+
 export default function HomePage() {
   return <main className="hero"><section className="hero-card">
-    <div className="brand"><div className="logo">L</div><div><strong>LeadSpark</strong><small>Medical clinic sales system</small></div></div>
+    <div className="brand"><Logo /><div><strong>LeadSpark</strong><small>Medical clinic sales system</small></div></div>
     <div className="eyebrow">Evidence first outreach</div>
     <h1>Find clinics. Prove fit. Approve every message.</h1>
     <p className="lead">Lead discovery, company research, enrichment, ICP scoring, outreach drafting, approval, email testing, reply sync, follow-up, and daily prioritization in one calm workspace.</p>

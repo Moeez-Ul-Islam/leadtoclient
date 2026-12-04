@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import Logo from "../../components/Logo";
 import { sampleLeads, sampleDrafts, sampleSuppression } from "../../lib/domain/sample-data";
 import { scoreLead, draftEmail, draftLinkedIn, classifyReply, dailyBrief, csvDryRun, parseCsv, sendGuard } from "../../lib/domain/core";
 
@@ -20,7 +21,7 @@ export default function DashboardPage() {
   return (
     <div className="shell">
       <aside className="sidebar">
-        <div className="brand"><div className="logo">L</div><div><strong>LeadSpark</strong><small>Medical clinic sales</small></div></div>
+        <div className="brand"><Logo /><div><strong>LeadSpark</strong><small>Medical clinic sales</small></div></div>
         <nav className="nav" aria-label="Dashboard">
           <a className="active" href="#overview">Overview <span>{sampleLeads.length}</span></a>
           <a href="#leads">Leads & research <span>{sampleLeads.length}</span></a>
