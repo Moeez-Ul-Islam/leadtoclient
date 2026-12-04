@@ -145,3 +145,15 @@ html[data-theme="dark"] .pipeline-card{background:linear-gradient(145deg,rgba(8,
 .pipeline-track{height:10px;margin-top:30px;border-radius:99px;background:rgba(8,145,178,.13);overflow:hidden}.pipeline-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0891b2,#22d3ee,#16a34a);box-shadow:0 0 22px rgba(34,211,238,.65)}
 .pipeline-track-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:700;margin-top:9px}
 @media(max-width:700px){.pipeline-summary{grid-template-columns:1fr}.pipeline-track-labels{font-size:11px}}
+
+/* Collapsible compact sidebar */
+.shell{grid-template-columns:248px minmax(0,1fr);transition:grid-template-columns .35s cubic-bezier(.2,.8,.2,1)}
+.shell.sidebar-collapsed{grid-template-columns:92px minmax(0,1fr)}
+.sidebar{padding:24px 18px;overflow:hidden;transition:padding .35s}
+.brand{position:relative}.sidebar-toggle{margin-left:auto;width:38px;height:38px;padding:0;display:grid;place-items:center;border-radius:12px;background:var(--panel);color:var(--ink);border:1px solid var(--border);box-shadow:none}
+.sidebar-collapsed .sidebar{padding:24px 14px}.sidebar-collapsed .brand{justify-content:center}.sidebar-collapsed .sidebar-text,.sidebar-collapsed .command-trigger kbd,.sidebar-collapsed .nav a>span:last-child{display:none!important}
+.sidebar-collapsed .sidebar-toggle{position:absolute;right:-6px;bottom:-48px;z-index:5}
+.sidebar-collapsed .command-trigger{justify-content:center;padding:12px;margin-top:58px}.sidebar-collapsed .nav a{justify-content:center;padding:13px}.sidebar-collapsed .nav-label{justify-content:center}
+.sidebar-collapsed .ai-panel{padding:14px;display:grid;place-items:center}.sidebar-collapsed .ai-orb{margin:0}.sidebar-collapsed .side-note{justify-content:center;padding:14px}
+.sidebar-expanded .command-trigger span{white-space:nowrap}.sidebar-expanded .nav-label{white-space:nowrap}
+@media(max-width:900px){.shell,.shell.sidebar-collapsed{grid-template-columns:1fr}.sidebar{position:static}.sidebar-collapsed .sidebar-text{display:block!important}.sidebar-collapsed .command-trigger kbd,.sidebar-collapsed .nav a>span:last-child{display:inline-flex!important}.sidebar-collapsed .brand,.sidebar-collapsed .nav a,.sidebar-collapsed .command-trigger{justify-content:flex-start}.sidebar-collapsed .sidebar-toggle{position:static;margin-left:auto}.sidebar-collapsed .command-trigger{margin-top:0}}

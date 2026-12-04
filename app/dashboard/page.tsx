@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Activity, ArrowUpRight, Bell, Bot, CalendarClock, CheckCircle2, ChevronRight, CircleGauge, ClipboardCheck, FileUp, Inbox, LayoutDashboard, Mail, MessageSquareText, Moon, Search, Send, ShieldCheck, Sparkles, Sun, Target, UserPlus, Users, X } from "lucide-react";
+import { Activity, ArrowUpRight, Bell, Bot, CalendarClock, CheckCircle2, ChevronRight, CircleGauge, ClipboardCheck, FileUp, Inbox, LayoutDashboard, Mail, MessageSquareText, Moon, PanelLeftClose, PanelLeftOpen, Search, Send, ShieldCheck, Sparkles, Sun, Target, UserPlus, Users, X } from "lucide-react";
 import Logo from "../../components/Logo";
 import { sampleLeads, sampleDrafts, sampleSuppression } from "../../lib/domain/sample-data";
 import { scoreLead, draftEmail, draftLinkedIn, classifyReply, dailyBrief, csvDryRun, parseCsv, sendGuard } from "../../lib/domain/core";
@@ -22,6 +22,7 @@ export default function DashboardPage() {
   const [dark, setDark] = useState(false);
   const [palette, setPalette] = useState(false);
   const [toast, setToast] = useState("");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const brief = useMemo(() => dailyBrief(sampleLeads, drafts, new Date("2026-12-04T12:00:00+05:00")), [drafts]);
   const classification = reply ? classifyReply(reply) : undefined;
   const csvPreview = csvDryRun(parseCsv(csv), sampleLeads, sampleSuppression);
@@ -48,15 +49,15 @@ export default function DashboardPage() {
   }, [dark]);
   function notify(message: string) { setToast(message); window.setTimeout(() => setToast(""), 2600); }
   return (
-    <div className="shell">
+    <div className={`shell ${sidebarOpen ? "sidebar-expanded" : "sidebar-collapsed"}`}>
       <aside className="sidebar">
-        <div className="brand"><Logo /><div><strong>LeadSpark</strong><small>Clinic growth OS</small></div></div>
-        <button className="command-trigger" onClick={() => setPalette(true)}><Search size={18} /> Search workspace <kbd>Ctrl K</kbd></button>
+        <div className="brand"><Logo /><div className="sidebar-text"><strong>LeadSpark</strong><small>Clinic growth OS</small></div><button className="sidebar-toggle" onClick={() => setSidebarOpen(!sidebarOpen)} aria-label={sidebarOpen ? "Collapse sidebar" : "Expand sidebar"} title={sidebarOpen ? "Collapse sidebar" : "Expand sidebar"}>{sidebarOpen ? <PanelLeftClose size={19} /> : <PanelLeftOpen size={19} />}</button></div>
+        <button className="command-trigger" onClick={() => setPalette(true)} title="Search workspace"><Search size={18} /><span className="sidebar-text">Search workspace</span><kbd>Ctrl K</kbd></button>
         <nav className="nav" aria-label="Dashboard">
-          {nav.map(([label, Icon, href], index) => <a key={label} className={index === 0 ? "active" : ""} href={href}><span className="nav-label"><Icon size={18} />{label}</span>{index < 3 && <span>{index === 0 ? sampleLeads.length : index === 1 ? sampleLeads.length : brief.pendingApprovals.length}</span>}</a>)}
+          {nav.map(([label, Icon, href], index) => <a key={label} className={index === 0 ? "active" : ""} href={href} title={label}><span className="nav-label"><Icon size={18} /><span className="sidebar-text">{label}</span></span>{index < 3 && <span>{index === 0 ? sampleLeads.length : index === 1 ? sampleLeads.length : brief.pendingApprovals.length}</span>}</a>)}
         </nav>
-        <div className="ai-panel"><div className="ai-orb"><Bot size={22} /></div><strong>AI operator</strong><p>Evidence first. Approval always. No invented clinic facts.</p><span className="badge">Safe mode active</span></div>
-        <div className="side-note"><ShieldCheck size={18} /><div><strong>Protected sending</strong><br />TEST_MODE, suppression, allowlist, preview, and confirmation stay on.</div></div>
+        <div className="ai-panel" title="AI operator"><div className="ai-orb"><Bot size={22} /></div><div className="sidebar-text"><strong>AI operator</strong><p>Evidence first. Approval always. No invented clinic facts.</p><span className="badge">Safe mode active</span></div></div>
+        <div className="side-note" title="Protected sending"><ShieldCheck size={18} /><div className="sidebar-text"><strong>Protected sending</strong><br />TEST_MODE, suppression, allowlist, preview, and confirmation stay on.</div></div>
       </aside>
       <main className="main" id="overview">
         <header className="topbar">
